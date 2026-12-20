@@ -50,15 +50,14 @@ void enqueue(Queue *q, Patient p) {
 }
 
 // function to remove a patient from the queue
-Patient dequeue(Queue *q) {
-    Patient p={0, "", 0};
-
-    if (is_empty(q)) {
-        return p;
+Patient dequeue(Queue *q, Patient* p) {
+    if(is_empty(q)) {
+        printf("The queue is empty!\n");
+        return 0;
     }
 
     Node *temp = q->front;
-    p = temp->data;
+    *p = temp->data;
 
     q->front = q->front->next;
 
